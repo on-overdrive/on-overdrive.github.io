@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overdrive: a desktop cockpit for coding agents</title>
+  <meta name="description" content="Run Claude Code, Codex, OpenCode or any CLI agent side by side, each in its own git worktree and terminal. Free, open source, local-first.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top">
+    <header class="wrap bar">
+      <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="32" height="32">overdrive</a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/on-overdrive/overdrive">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="wrap hero">
+      <h1>Run your coding agents side by side</h1>
+      <p class="lede">Overdrive is a lightweight desktop cockpit for Claude Code, Codex, OpenCode or any command line agent. Each task gets its own git worktree and its own real terminal.</p>
+      <p class="actions">
+        <a class="button" href="#install">Install Overdrive</a>
+        <a class="button quiet" href="https://github.com/on-overdrive/overdrive">View the source</a>
+      </p>
+      <p class="note">Free and open source under the MIT license. For macOS, Linux and Windows.</p>
+      <img class="shot" src="assets/overdrive-2.webp" width="2400" height="1470" alt="Overdrive showing a list of projects, a Claude Code session with a shell under it, and the source control panel with passing checks">
+    </div>
+  </div>
+
+  <main id="features">
+    <section class="wrap split">
+      <div>
+        <h2>One worktree for each task</h2>
+        <p>Start a task from the base branch, any revision or an existing branch. Agents work in parallel without touching each other's files.</p>
+        <p>Overdrive copies shared files such as <code>.env</code> and runs your setup script before the agent starts. Commit the settings to share them with your team.</p>
+      </div>
+      <pre aria-label="Example overdrive.yaml file"><code><span class="dim"># overdrive.yaml</span>
+worktree:
+  directory: ../my-project.worktrees
+  sharedFiles:
+    - .env
+    - config/local.json
+  setupScript: npm install</code></pre>
+    </section>
+
+    <section class="wrap showcase">
+      <div class="intro">
+        <h2>Watch the work as it happens</h2>
+        <p>Agents run their own interface in a real terminal, so nothing is reworded or hidden. Split shells next to them, and keep a separate layout for each task. Status, context usage and plan limits stay in view.</p>
+      </div>
+      <img class="shot" src="assets/overdrive.webp" width="2400" height="1470" loading="lazy" alt="A Claude Code session in Overdrive showing code changes line by line">
+    </section>
+
+    <section class="wrap showcase">
+      <div class="intro">
+        <h2>Review, commit and follow pull requests</h2>
+        <p>Compare against the base branch, stage or discard by file or by hunk, then commit and push. The pull request board sorts what needs rework, what waits for review, what is approved and what is still a draft.</p>
+      </div>
+      <img class="shot" src="assets/overdrive-3.webp" width="2400" height="1470" loading="lazy" alt="The pull request board with columns for rework, waiting for review, approved and drafts">
+    </section>
+
+    <section class="wrap">
+      <h2>Also included</h2>
+      <dl class="features">
+        <div><dt>Session resume</dt><dd>Each task picks up its last agent conversation, even after a restart.</dd></div>
+        <div><dt>Agent transfer</dt><dd>Hand a session over to another agent, along with your notes.</dd></div>
+        <div><dt>Task context</dt><dd>Reusable profiles, notes, pinned files and the issue description are given to each agent.</dd></div>
+        <div><dt>Notifications</dt><dd>Know when an agent asks a question, finishes its turn or fails.</dd></div>
+        <div><dt>Scheduled tasks</dt><dd>Run a prompt once, daily or on chosen weekdays while the app is open.</dd></div>
+        <div><dt>Command line</dt><dd>Let agents and scripts create worktrees, start tasks and schedule them.</dd></div>
+        <div><dt>Keyboard first</dt><dd>A command palette on <kbd>Cmd</kbd> <kbd>K</kbd>, with shortcuts for tasks, panes and panels.</dd></div>
+        <div><dt>Themes and plugins</dt><dd>Light, dark and custom JSON themes. Plugins are declarative and run no code.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap split local">
+      <h2>Your machine, your code</h2>
+      <div>
+        <p>Overdrive has no account, no relay and no telemetry. It is a single native binary built with Go and Wails, with no bundled Chromium.</p>
+        <p>Your agents still talk to their own providers, under your own subscriptions and keys.</p>
+      </div>
+    </section>
+
+    <section class="wrap install" id="install">
+      <h2>Install</h2>
+
+      <h3>macOS and Linux</h3>
+      <div class="command">
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/on-overdrive/overdrive/main/install.sh | sh</code></pre>
+        <button type="button" class="copy" hidden>Copy</button>
+      </div>
+
+      <h3>Windows (PowerShell)</h3>
+      <div class="command">
+        <pre><code>irm https://raw.githubusercontent.com/on-overdrive/overdrive/main/install.ps1 | iex</code></pre>
+        <button type="button" class="copy" hidden>Copy</button>
+      </div>
+
+      <h3>Direct downloads</h3>
+      <ul class="downloads">
+        <li><a href="https://github.com/on-overdrive/overdrive/releases/latest/download/overdrive-darwin-arm64.dmg">macOS, Apple silicon (.dmg)</a></li>
+        <li><a href="https://github.com/on-overdrive/overdrive/releases/latest/download/overdrive-darwin-amd64.dmg">macOS, Intel (.dmg)</a></li>
+        <li><a href="https://github.com/on-overdrive/overdrive/releases/latest/download/overdrive-windows-amd64-installer.exe">Windows, 64-bit installer (.exe)</a></li>
+        <li><a href="https://github.com/on-overdrive/overdrive/releases/latest/download/overdrive-linux-amd64.tar.gz">Linux, x86-64 (.tar.gz)</a></li>
+        <li><a href="https://github.com/on-overdrive/overdrive/releases/latest/download/overdrive-linux-arm64.tar.gz">Linux, ARM64 (.tar.gz)</a></li>
+      </ul>
+
+      <p class="note">Every platform needs git. Linux also needs GTK 4 and WebKitGTK 6.0. Updates download in the background and wait for running agent sessions to end before applying.</p>
+      <p class="note">macOS builds are not notarized. If macOS says a downloaded app is damaged, use the install script above instead.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <p>Overdrive, MIT license, &copy; 2026 Clement Herve</p>
+      <nav aria-label="Project">
+        <a href="https://github.com/on-overdrive/overdrive/releases">Releases</a>
+        <a href="https://github.com/on-overdrive/overdrive/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/on-overdrive/overdrive/tree/main/docs">Documentation</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
