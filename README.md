@@ -1,7 +1,9 @@
-# overdrive-site
+# Overdrive website
 
-The website of [Overdrive](https://github.com/on-overdrive/overdrive). Plain
-HTML, CSS and a little JavaScript: no build step and no third-party requests.
+The website of [Overdrive](https://github.com/on-overdrive/overdrive), served by
+GitHub Pages at <https://on-overdrive.github.io/>. Plain HTML, CSS and a little
+JavaScript, with no build step. Visits are measured with a self-hosted Umami
+instance, loaded by `script.js` only after the visitor accepts.
 
 Preview it locally:
 
@@ -9,11 +11,7 @@ Preview it locally:
 python3 -m http.server 8000
 ```
 
-Deploy by serving this folder from any static host.
+Pushing to `main` publishes the site.
 
-The screenshots in `assets/` are converted from `docs/assets/` in the
-application repository:
-
-```sh
-cwebp -q 86 -resize 2400 0 overdrive.png -o overdrive.webp
-```
+The screenshots in `assets/` are converted and cropped with `cwebp` from
+`docs/assets/` in the application repository.
