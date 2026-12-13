@@ -13,5 +13,7 @@ python3 -m http.server 8000
 
 Pushing to `main` publishes the site.
 
-The screenshots in `assets/` are converted and cropped with `cwebp` from
-`docs/assets/` in the application repository.
+The screenshots in `assets/screens/` are captures of the application, cropped to
+the edges of its window. The tour in `assets/video/` and the
+animations in `assets/clips/` come from the `video/` project of the application
+repository: `npm run render` writes them to `out/`.

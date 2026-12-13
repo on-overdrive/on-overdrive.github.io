@@ -2,16 +2,98 @@
 const root = document.documentElement;
 
 const themeButton = document.querySelector('.theme');
+const themeName = themeButton.querySelector('span');
+const nameTheme = () => {
+  const other = root.dataset.theme === 'light' ? 'Dark' : 'Light';
+  themeName.textContent = other;
+  themeButton.setAttribute('aria-label', `Switch to the ${other.toLowerCase()} theme`);
+};
+nameTheme();
 themeButton.hidden = false;
 themeButton.addEventListener('click', () => {
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';
   root.dataset.theme = next;
+  nameTheme();
   try {
     localStorage.setItem('overdrive.theme', next);
   } catch {
     // Without storage, the choice applies to this visit only.
   }
 });
+
+// The film waits behind a large button, which gives way to the browser's controls.
+const film = document.querySelector('#film');
+const play = document.querySelector('.play');
+const offerFilm = (offered) => {
+  play.hidden = !offered;
+  film.controls = !offered;
+};
+offerFilm(true);
+play.addEventListener('click', () => {
+  offerFilm(false);
+  film.play();
+  film.focus();
+});
+
+// Name the slides over the carousel, and follow the one in the middle.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slides = document.querySelector('.slides');
+const slideNames = document.querySelector('.slide-names');
+let current = -1;
+const followSlide = () => {
+  const step = slides.children[1].offsetLeft - slides.children[0].offsetLeft;
+  const index = Math.round(slides.scrollLeft / step);
+  if (index === current) return;
+  current = index;
+  [...slideNames.children].forEach((button, position) => button.setAttribute('aria-current', String(position === index)));
+  const name = slideNames.children[index];
+  slideNames.scrollTo({ left: name.offsetLeft - (slideNames.clientWidth - name.offsetWidth) / 2 });
+  if (index !== 0) film.pause();
+};
+const showSlide = (index) => {
+  const step = slides.children[1].offsetLeft - slides.children[0].offsetLeft;
+  slides.scrollTo({ left: index * step, behavior: still ? 'auto' : 'smooth' });
+};
+slideNames.hidden = false;
+slideNames.addEventListener('click', (event) => {
+  const index = [...slideNames.children].indexOf(event.target);
+  if (index >= 0) showSlide(index);
+});
+slides.addEventListener('scroll', followSlide, { passive: true });
+followSlide();
+
+// After the film, the screenshots follow one another, then the film is offered
+// again. The name of the slide fills up as a timer: its end is the signal.
+const carousel = document.querySelector('.carousel');
+const setTimed = (timed) => slideNames.classList.toggle('timed', timed);
+film.addEventListener('ended', async () => {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  film.load();
+  offerFilm(true);
+  if (still) return;
+  setTimed(true);
+  showSlide(1);
+});
+slideNames.addEventListener('animationend', () => {
+  const next = (current + 1) % slides.children.length;
+  if (next === 0) setTimed(false);
+  showSlide(next);
+});
+// Whoever takes over the carousel keeps it.
+for (const type of ['pointerdown', 'keydown']) carousel.addEventListener(type, () => setTimed(false));
+carousel.addEventListener(
+  'wheel',
+  (event) => {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) setTimed(false);
+  },
+  { passive: true },
+);
+// The timer waits while the carousel is out of view.
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => slideNames.classList.toggle('waiting', !entry.isIntersecting), {
+    threshold: 0.3,
+  }).observe(slides);
+}
 
 // Show the install panel of one system, starting with the visitor's.
 const tabs = document.querySelector('.tabs');
