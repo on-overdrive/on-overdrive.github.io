@@ -3,17 +3,107 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Overdrive: a worktree and a terminal for every coding agent</title>
+    <title>Overdrive: the open-source agentic development environment (ADE) for Claude Code</title>
     <meta
       name="description"
-      content="Run Claude Code, Codex, OpenCode or any command-line agent side by side, each in its own git worktree and terminal. Free, open source, local-first."
+      content="Overdrive is a free, open-source agentic development environment (ADE): run Claude Code, Codex or any coding agent side by side, each in its own git worktree. 9 MB."
     />
-    <meta property="og:title" content="Overdrive" />
-    <meta property="og:description" content="Give every coding agent its own worktree. Free and open source." />
+    <meta
+      name="keywords"
+      content="agentic development environment, ADE, coding agent, AI agent, Claude Code ADE, Orca ADE, Paseo ADE, git worktree, Codex, OpenCode"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="mfGExo0DtXz8KEdP6EZrU_8Yq4NYMA-OLFkR5UlJ2eA" />
+    <link rel="canonical" href="https://on-overdrive.github.io/" />
+    <meta property="og:site_name" content="Overdrive" />
+    <meta property="og:title" content="Overdrive, the open-source agentic development environment (ADE)" />
+    <meta
+      property="og:description"
+      content="Run Claude Code, Codex or any coding agent side by side, each in its own git worktree. Free, open source, 9 MB."
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://on-overdrive.github.io/" />
     <meta property="og:image" content="https://on-overdrive.github.io/assets/social.jpg" />
+    <meta property="og:image:alt" content="Overdrive, an agentic development environment running several coding agents" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Overdrive, the open-source agentic development environment (ADE)" />
+    <meta
+      name="twitter:description"
+      content="Run Claude Code, Codex or any coding agent side by side, each in its own git worktree. Free, open source, 9 MB."
+    />
+    <meta name="twitter:image" content="https://on-overdrive.github.io/assets/social.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://on-overdrive.github.io/#website",
+            "url": "https://on-overdrive.github.io/",
+            "name": "Overdrive",
+            "alternateName": "Overdrive ADE"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://on-overdrive.github.io/#app",
+            "name": "Overdrive",
+            "alternateName": ["Overdrive ADE", "Overdrive agentic development environment"],
+            "description": "A free, open-source agentic development environment (ADE): a desktop app that runs Claude Code, Codex, OpenCode, Pi or any command-line coding agent side by side, each in its own git worktree and terminal.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Agentic development environment",
+            "operatingSystem": "macOS, Linux, Windows",
+            "url": "https://on-overdrive.github.io/",
+            "downloadUrl": "https://github.com/on-overdrive/overdrive/releases/latest",
+            "codeRepository": "https://github.com/on-overdrive/overdrive",
+            "license": "https://opensource.org/licenses/MIT",
+            "fileSize": "9MB",
+            "screenshot": "https://on-overdrive.github.io/assets/screens/terminals.webp",
+            "image": "https://on-overdrive.github.io/assets/social.jpg",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "author": { "@type": "Person", "name": "Clement Herve" },
+            "keywords": "agentic development environment, ADE, coding agent, Claude Code, Codex, OpenCode, git worktree"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is an agentic development environment (ADE)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A workspace built around coding agents rather than around an editor. You hand tasks to agents such as Claude Code or Codex, they work in parallel, and you review their diffs and pull requests. In Overdrive, each agent gets its own git worktree and terminal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Overdrive an ADE for Claude Code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. It runs Claude Code with your own plan, shows its 5-hour and 7-day limits, and can hand the session to Codex or OpenCode when the tokens run out."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which agents does Overdrive run?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Claude Code, Codex, OpenCode, Pi and any agent that runs in a terminal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Overdrive free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, free and open source under the MIT license, on macOS, Linux and Windows."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script>
@@ -30,10 +120,11 @@
   </head>
   <body>
     <header class="header">
-      <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28" />overdrive</a>
+      <a class="brand" href="./" aria-label="Overdrive, home"><img src="assets/icon.svg" alt="" width="28" height="28" />overdrive</a>
       <nav aria-label="Main">
         <a href="#task">How it works</a>
         <a href="#more">Features</a>
+        <a href="#compare">Compare</a>
         <!-- Icons: Phosphor 2.1.2, MIT license, https://phosphoricons.com -->
         <a class="with-icon" href="https://github.com/on-overdrive/overdrive">
           <svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true">
@@ -70,6 +161,7 @@
     <div class="hero">
       <section class="pitch wrap">
         <h1>
+          <span class="eyebrow">The open-source agentic development environment</span>
           Streamlined workflow<br />So your brain can
           <span class="highlight">rest</span>
         </h1>
@@ -118,7 +210,7 @@
                 src="assets/screens/terminals.webp"
                 width="2240"
                 height="1308"
-                alt="An agent, the script it started and the 64 files it changed, side by side in the Overdrive window"
+                alt="Overdrive, an agentic development environment: an agent, the script it started and the 64 files it changed, side by side in the Overdrive window"
                 loading="lazy"
             /></a>
           </li>
@@ -180,7 +272,7 @@
       <section class="task wrap" id="task">
         <h2>One task, from issue to pull request</h2>
         <p class="intro">
-          Overdrive is a desktop app that runs Claude Code, Codex, OpenCode, Pi or any command-line agent side by side,
+          Overdrive is an agentic development environment (ADE): a desktop app that runs Claude Code, Codex, OpenCode, Pi or any command-line agent side by side,
           each in its own git worktree and its own terminal.
         </p>
         <div class="graph">
@@ -377,6 +469,74 @@
           <div>
             <dt>Themes and plugins</dt>
             <dd>Themes are JSON files. Plugins run in a sandbox, with only the permissions you allow.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="more wrap" id="compare">
+        <h2>Overdrive among the ADEs</h2>
+        <p class="intro">
+          Several agentic development environments run coding agents in parallel. Here is how Overdrive differs from
+          the ones you may be weighing.
+        </p>
+        <dl>
+          <div>
+            <dt>Overdrive and Claude Code</dt>
+            <dd>
+              Claude Code runs in its own terminal, with its own interface and your Claude plan. Overdrive adds the
+              worktree, the diff review, the pull request follow-up and the plan limits around it: an ADE for Claude
+              Code, and for Codex, OpenCode, Pi or any other agent.
+            </dd>
+          </div>
+          <div>
+            <dt>Overdrive and Orca</dt>
+            <dd>
+              Both run command-line agents in parallel git worktrees. Overdrive is written in Go and draws with the
+              system web view, so it downloads in 9 MB where the Orca disk image weighs 266 MB.
+            </dd>
+          </div>
+          <div>
+            <dt>Overdrive and Paseo</dt>
+            <dd>
+              Paseo runs agents behind a background daemon that desktop, web and mobile clients connect to. Overdrive is
+              one desktop app, with agents in real terminals, and it takes each task up to a merged pull request.
+            </dd>
+          </div>
+          <div>
+            <dt>Your agents, your plans</dt>
+            <dd>
+              Overdrive has no account, no relay and no telemetry. Each agent talks to its own provider with your own
+              subscription or key.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="more wrap" id="faq">
+        <h2>Questions</h2>
+        <dl>
+          <div>
+            <dt>What is an agentic development environment (ADE)?</dt>
+            <dd>
+              A workspace built around coding agents rather than around an editor. You hand tasks to agents such as
+              Claude Code or Codex, they work in parallel, and you review their diffs and pull requests. In Overdrive,
+              each agent gets its own git worktree and terminal.
+            </dd>
+          </div>
+          <div>
+            <dt>Is Overdrive an ADE for Claude Code?</dt>
+            <dd>
+              Yes. It runs Claude Code with your own plan, shows its 5-hour and 7-day limits, and can hand the session
+              to Codex or OpenCode when the tokens run out.
+            </dd>
+          </div>
+          <div>
+            <dt>Which agents does it run?</dt>
+            <dd>Claude Code, Codex, OpenCode, Pi and any agent that runs in a terminal.</dd>
+          </div>
+          <div>
+            <dt>Is Overdrive free?</dt>
+            <dd>Yes, free and open source under the MIT license, on macOS, Linux and Windows.</dd>
           </div>
         </dl>
       </section>

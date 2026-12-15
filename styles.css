@@ -790,3 +790,17 @@ ol + .fork {
     transition: none;
   }
 }
+
+/* ---------- Search engines ---------- */
+
+.pitch .eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--orange);
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: normal;
+}
