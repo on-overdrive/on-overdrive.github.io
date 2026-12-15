@@ -1,0 +1,31 @@
+# Overdrive
+
+> Overdrive is a free, open-source agentic development environment (ADE): a desktop app that runs Claude Code, Codex, OpenCode, Pi or any command-line coding agent side by side, each in its own git worktree and its own terminal. MIT license, macOS, Linux and Windows, 9 MB download, no account and no telemetry.
+
+## What it does
+
+- Paste a Jira or Linear issue (or type a task): Overdrive creates the branch and its git worktree, copies files such as `.env`, runs your setup script and starts the agent in a terminal, with its own interface.
+- Several agents work in parallel; none of them touch another task's files.
+- Review the diff, comment on lines and send the comments back to the agent; stage by file or hunk, commit and push.
+- Babysit: Overdrive watches the pull request on GitHub, GitLab or Gitea, rebases the branch and has the agent fix failing checks and answer review comments.
+- Shows the 5-hour and 7-day limits of your Claude plan, with a projection, and can hand a session to Codex or OpenCode with your notes and, when available, the conversation so far.
+- Also: sessions that resume after a restart, notifications, a pull request board, reusable context profiles, SSH connections that agents use with your approval, scheduled tasks, a command line, JSON themes and sandboxed plugins.
+
+## Comparison with other ADEs
+
+- Claude Code: Overdrive runs Claude Code with your own plan and adds the worktree, diff review, pull request follow-up and plan limits around it. It is an ADE for Claude Code, Codex, OpenCode, Pi and any terminal agent.
+- Orca: both run command-line agents in parallel git worktrees. Overdrive is written in Go and uses the system web view, so it downloads in 9 MB, where the Orca macOS disk image for Apple silicon weighs 266 MB (12 December 2026).
+- Paseo: Paseo runs agents behind a background daemon that desktop, web and mobile clients connect to. Overdrive is a single desktop app with agents in real terminals, and it follows each task up to a merged pull request.
+
+## Install
+
+- macOS and Linux: `curl -fsSL https://raw.githubusercontent.com/on-overdrive/overdrive/main/install.sh | sh`
+- Windows (PowerShell): `irm https://raw.githubusercontent.com/on-overdrive/overdrive/main/install.ps1 | iex`
+- [Latest release and downloads](https://github.com/on-overdrive/overdrive/releases/latest)
+
+## Links
+
+- [Website](https://on-overdrive.github.io/)
+- [Source code](https://github.com/on-overdrive/overdrive)
+- [Documentation](https://github.com/on-overdrive/overdrive/tree/main/docs)
+- [Changelog](https://github.com/on-overdrive/overdrive/blob/main/CHANGELOG.md)
